@@ -1,11 +1,13 @@
 Name:           libgtop2
 Version:        2.41.2
-Release:        5%{?dist}
+Release:        7%{?dist}
 Summary:        LibGTop library (version 2)
 
 License:        GPL-2.0-or-later
 URL:            https://download.gnome.org/sources/libgtop
 Source0:        https://download.gnome.org/sources/libgtop/2.41/libgtop-%{version}.tar.xz
+
+Patch0: add-model-name-gathering-from-lscpu.patch
 
 BuildRequires:  pkgconfig(gobject-2.0)
 BuildRequires:  pkgconfig(gobject-introspection-1.0)
@@ -44,7 +46,8 @@ find %{buildroot} -name '*.la' -delete
 %doc AUTHORS NEWS README
 %license COPYING
 %{_libexecdir}/libgtop_daemon2
-%{_libexecdir}/libgtop_server2
+# Strip the suid bit.
+%attr(755, -, -)%{_libexecdir}/libgtop_server2
 %{_libdir}/libgtop-2.0.so.11*
 %dir %{_libdir}/girepository-1.0
 %{_libdir}/girepository-1.0/GTop-2.0.typelib
@@ -62,6 +65,13 @@ find %{buildroot} -name '*.la' -delete
 %exclude %{_datadir}/info
 
 %changelog
+* Mon Aug 24 2026 Felipe Borges <feborges@redhat.com> - 2.41.2-7
+- Extended CPU model name gathering from lscpu
+  Resolves: RHEL-242448
+
+* Mon May 11 2026 David King <amigadave@amigadave.com> - 2.41.2-6
+- Strip suid from server binary (RHEL-33784)
+
 * Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 2.41.2-5
 - Bump release for October 2024 mass rebuild:
   Resolves: RHEL-64018
